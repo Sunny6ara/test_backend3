@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0f;
+  --color-panel: #13131f;
+  --color-primary: #6366f1;
+  --color-secondary: #a855f7;
+  --color-accent: #ec4899;
+  --color-border: #27273a;
+  --color-textMain: #f8fafc;
+  --color-textMuted: #94a3b8;
+  
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-neon: 0 0 10px rgba(99, 102, 241, 0.5), 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+@layer components {
+  .glass-panel {
+    background-color: var(--color-panel);
+    background-color: color-mix(in srgb, var(--color-panel) 60%, transparent);
+    backdrop-filter: blur(24px);
+    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+    box-shadow: var(--shadow-glass);
+    border-radius: 1rem;
+  }
+
+  .glass-input {
+    width: 100%;
+    background-color: color-mix(in srgb, var(--color-background) 50%, transparent);
+    border: 1px solid var(--color-border);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    color: white;
+    transition: all 0.3s;
+  }
+
+  .glass-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 50%, transparent);
+    border-color: var(--color-primary);
+  }
+
+  .glass-button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glass-button-primary {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    background-image: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+    color: white;
+  }
+
+  .glass-button-primary:hover {
+    box-shadow: var(--shadow-neon);
+    transform: scale(1.02);
+  }
+
+  .glass-button-primary:active {
+    transform: scale(0.95);
+  }
+
+  .glass-button-secondary {
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    font-weight: 500;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-border);
+    color: white;
+  }
+
+  .glass-button-secondary:hover {
+    background-color: color-mix(in srgb, var(--color-border) 50%, transparent);
+    border-color: color-mix(in srgb, var(--color-primary) 50%, transparent);
+  }
+
+  .glass-button-secondary:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #27273a;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
